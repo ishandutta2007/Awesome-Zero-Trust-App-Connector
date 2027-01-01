@@ -6,7 +6,7 @@
 
 ## Awesome-Zero-Trust-App-Connector
 
-# Top Zero Trust App Connector Ecosystem
+## Top Zero Trust App Connector Ecosystem
 
 **Curated List of SaaS Products & Open-Source GitHub Projects**  
 *Focused on Outbound-Only Tunnels, Reverse Proxies & Self-Hosted Connector Platforms*  
