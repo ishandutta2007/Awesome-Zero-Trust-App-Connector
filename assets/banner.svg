@@ -1,167 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="100%" role="img" aria-label="Awesome-Zero-Trust-App-Connector Banner">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" height="300">
   <defs>
-    <!-- Deep cybersecurity gradient background -->
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#060b19" />
-      <stop offset="50%" stop-color="#0b152c" />
-      <stop offset="100%" stop-color="#091d36" />
+      <stop offset="0%" stop-color="#0b1021"/>
+      <stop offset="50%" stop-color="#111c3a"/>
+      <stop offset="100%" stop-color="#09152b"/>
     </linearGradient>
-
-    <!-- Subtle radial glow behind center-left -->
-    <radialGradient id="glowLeft" cx="25%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="#00d2ff" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#00d2ff" stop-opacity="0" />
-    </radialGradient>
-
-    <!-- Subtle radial glow behind right network -->
-    <radialGradient id="glowRight" cx="80%" cy="50%" r="45%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.18" />
-      <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
-    </radialGradient>
-
-    <!-- Accent gradient for title & lines -->
     <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8" />
-      <stop offset="50%" stop-color="#2dd4bf" />
-      <stop offset="100%" stop-color="#34d399" />
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
     </linearGradient>
-
-    <!-- Subtle grid pattern -->
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" stroke-opacity="0.5" />
-    </pattern>
-
-    <!-- Soft drop shadow for foreground text -->
-    <filter id="textShadow" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#020617" flood-opacity="0.9" />
-    </filter>
   </defs>
 
-  <!-- 1. BACKGROUND LAYER -->
-  <rect width="1200" height="320" rx="14" fill="url(#bgGrad)" />
-  <rect width="1200" height="320" rx="14" fill="url(#grid)" />
-  <rect width="1200" height="320" rx="14" fill="url(#glowLeft)" />
-  <rect width="1200" height="320" rx="14" fill="url(#glowRight)" />
+  <!-- Background -->
+  <rect width="1200" height="300" rx="16" fill="url(#bgGrad)"/>
 
-  <!-- 2. DYNAMIC / ANIMATED NETWORK TOPOLOGY LAYER (Right & Background) -->
-  <g id="animated-topology" opacity="0.85">
-    <!-- Connection paths from Branch Nodes to Zero Trust Exchange Hub -->
-    <path id="flowPath1" d="M 760 85 Q 860 85 930 160" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-opacity="0.35" stroke-dasharray="6 6">
-      <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.8s" repeatCount="indefinite" />
+  <!-- Animated background network grid / outbound tunnel lines -->
+  <g opacity="0.22" stroke="#38bdf8" stroke-width="1.5" fill="none">
+    <path d="M 80 240 Q 320 120 600 180 T 1120 80" stroke-dasharray="8 8">
+      <animate attributeName="stroke-dashoffset" from="100" to="0" dur="6s" repeatCount="indefinite"/>
     </path>
-    <path id="flowPath2" d="M 740 160 L 930 160" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-opacity="0.35" stroke-dasharray="6 6">
-      <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.4s" repeatCount="indefinite" />
+    <path d="M 100 70 Q 400 220 750 110 T 1140 220" stroke="#818cf8" stroke-dasharray="6 10">
+      <animate attributeName="stroke-dashoffset" from="0" to="100" dur="8s" repeatCount="indefinite"/>
     </path>
-    <path id="flowPath3" d="M 760 235 Q 860 235 930 160" fill="none" stroke="#34d399" stroke-width="1.8" stroke-opacity="0.35" stroke-dasharray="6 6">
-      <animate attributeName="stroke-dashoffset" from="24" to="0" dur="2.1s" repeatCount="indefinite" />
-    </path>
-    <path id="flowPath4" d="M 930 160 L 1110 105" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-opacity="0.35" stroke-dasharray="6 6">
-      <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.6s" repeatCount="indefinite" />
-    </path>
-    <path id="flowPath5" d="M 930 160 L 1110 215" fill="none" stroke="#34d399" stroke-width="1.8" stroke-opacity="0.35" stroke-dasharray="6 6">
-      <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.9s" repeatCount="indefinite" />
-    </path>
-
-    <!-- Animated data packets traveling along paths -->
-    <circle r="3.5" fill="#38bdf8">
-      <animateMotion dur="2.4s" repeatCount="indefinite">
-        <mpath href="#flowPath1" />
-      </animateMotion>
-    </circle>
-    <circle r="3.5" fill="#2dd4bf">
-      <animateMotion dur="1.9s" repeatCount="indefinite">
-        <mpath href="#flowPath2" />
-      </animateMotion>
-    </circle>
-    <circle r="3.5" fill="#34d399">
-      <animateMotion dur="2.7s" repeatCount="indefinite">
-        <mpath href="#flowPath3" />
-      </animateMotion>
-    </circle>
-    <circle r="3.5" fill="#38bdf8">
-      <animateMotion dur="2.1s" repeatCount="indefinite">
-        <mpath href="#flowPath4" />
-      </animateMotion>
-    </circle>
-    <circle r="3.5" fill="#34d399">
-      <animateMotion dur="2.3s" repeatCount="indefinite">
-        <mpath href="#flowPath5" />
-      </animateMotion>
-    </circle>
-
-    <!-- Branch / Edge Nodes (Left of Hub) -->
-    <g transform="translate(760, 85)">
-      <circle r="16" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
-      <text x="0" y="4" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600">SD-WAN</text>
-    </g>
-    <g transform="translate(740, 160)">
-      <circle r="16" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.5" />
-      <text x="0" y="4" text-anchor="middle" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600">ZTNA</text>
-    </g>
-    <g transform="translate(760, 235)">
-      <circle r="16" fill="#0f172a" stroke="#34d399" stroke-width="1.5" />
-      <text x="0" y="4" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600">IoT/OT</text>
-    </g>
-
-    <!-- Central Zero Trust Exchange Hub with pulsing radar rings -->
-    <g transform="translate(930, 160)">
-      <circle r="34" fill="none" stroke="#2dd4bf" stroke-width="1" stroke-opacity="0.4">
-        <animate attributeName="r" values="28;48;28" dur="3.5s" repeatCount="indefinite" />
-        <animate attributeName="stroke-opacity" values="0.5;0;0.5" dur="3.5s" repeatCount="indefinite" />
-      </circle>
-      <circle r="28" fill="#09152b" stroke="url(#accentGrad)" stroke-width="2.2" />
-      <!-- Shield icon inside hub -->
-      <path d="M 0 -13 L 10 -8 L 10 2 C 10 9 0 14 0 14 C 0 14 -10 9 -10 2 L -10 -8 Z" fill="none" stroke="#2dd4bf" stroke-width="1.8" />
-      <path d="M -4 1 L -1 4 L 5 -3" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-    </g>
-
-    <!-- Cloud / App Connector Targets (Right of Hub) -->
-    <g transform="translate(1110, 105)">
-      <rect x="-34" y="-15" width="68" height="30" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.4" />
-      <text x="0" y="4" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600">SASE Cloud</text>
-    </g>
-    <g transform="translate(1110, 215)">
-      <rect x="-34" y="-15" width="68" height="30" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.4" />
-      <text x="0" y="4" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600">Private Apps</text>
-    </g>
   </g>
 
-  <!-- 3. FOREGROUND LAYER (Guaranteed on top: Title, Subtitle, & Category Pills) -->
-  <g id="foreground-content" filter="url(#textShadow)">
-    <!-- Top accent bar -->
-    <rect x="52" y="56" width="64" height="4" rx="2" fill="url(#accentGrad)" />
-
-    <!-- Main Title -->
-    <text x="52" y="108" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.5">
-      Awesome-Zero-Trust-App-Connector
+  <!-- Floating animated pills / nodes in background -->
+  <g opacity="0.35">
+    <circle cx="160" cy="80" r="6" fill="#38bdf8">
+      <animate attributeName="cy" values="80;68;80" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1040" cy="210" r="8" fill="#818cf8">
+      <animate attributeName="cy" values="210;224;210" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="930" y="55" width="110" height="24" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1">
+      <animate attributeName="y" values="55;48;55" dur="4.5s" repeatCount="indefinite"/>
+    </rect>
+    <text x="985" y="71" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#38bdf8" text-anchor="middle">
+      Outbound-Only
+      <animate attributeName="y" values="71;64;71" dur="4.5s" repeatCount="indefinite"/>
     </text>
-
-    <!-- Subtitle -->
-    <text x="52" y="144" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="500">
-      Top Zero Trust Branch Security Ecosystem · SaaS &amp; Open-Source
-    </text>
-
-    <!-- Secondary description -->
-    <text x="52" y="174" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400">
-      Branch Microsegmentation · SD-Branch Convergence · Self-Hosted SASE Labs
-    </text>
-
-    <!-- Foreground Status / Category Pills -->
-    <g transform="translate(52, 206)">
-      <rect x="0" y="0" width="142" height="28" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.7" />
-      <circle cx="15" cy="14" r="3.5" fill="#38bdf8">
-        <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" />
-      </circle>
-      <text x="26" y="18" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600">Zero Trust Branch</text>
-
-      <rect x="154" y="0" width="136" height="28" rx="14" fill="#0f172a" stroke="#2dd4bf" stroke-width="1" stroke-opacity="0.7" />
-      <text x="222" y="18" text-anchor="middle" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600">SD-WAN &amp; SASE</text>
-
-      <rect x="302" y="0" width="148" height="28" rx="14" fill="#0f172a" stroke="#34d399" stroke-width="1" stroke-opacity="0.7" />
-      <text x="376" y="18" text-anchor="middle" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600">Open-Source Labs</text>
-    </g>
   </g>
 
-  <!-- Subtle outer border -->
-  <rect x="0.5" y="0.5" width="1199" height="319" rx="14" fill="none" stroke="#1e293b" stroke-width="1" />
+  <!-- Foreground Title & Subtitle (highest paint order) -->
+  <g>
+    <rect x="550" y="78" width="100" height="4" rx="2" fill="url(#accentGrad)"/>
+    <text x="600" y="135" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="40" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="-0.5">
+      Awesome Zero Trust App Connector
+    </text>
+    <text x="600" y="178" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" font-weight="400" fill="#cbd5e1" text-anchor="middle">
+      Curated SaaS ZTNA Connectors, Outbound-Only Tunnels &amp; Open-Source Reverse Proxies
+    </text>
+  </g>
 </svg>
